@@ -10,13 +10,34 @@ Open [Bonebound](https://ihavethebestusername.github.io/Bonebound/) in a desktop
 
 The three browser slots are saved on this device in the current browser profile. Clearing site data removes them. Windows saves are separate.
 
-## Watch a live playtest
+## Private playtests
 
-[Open the watch room](https://ihavethebestusername.github.io/Bonebound/watch.html) and leave it open. The stream starts automatically when a player goes live. Click **Enable sound** to hear the game. Type a comment and press Enter to send it.
+The player clicks **Stream** and **Go live**. Share **Copy invite** privately, or send the code to someone who has the [watch page](https://ihavethebestusername.github.io/Bonebound/watch.html) open. The invite grants access to game video, game audio and chat. It works for multiple viewers. There is one broadcasting slot. Stop the stream to expire all invitations. Start again for a new code.
 
-To broadcast, open the browser game, choose **Stream** and then **Go live**. One player can stream at a time. The game shares its picture and sound. Your microphone, camera and other windows stay private. Keep the game tab visible. **Hide** closes the chat panel while the stream continues. Choose **Live · Chat** to reopen the panel and **Stop stream** when finished.
+**Hide** collapses chat. **Live · Chat** opens it again. Keep the player tab visible while streaming. Viewers can click **Enable sound**. The game does not capture the desktop, camera or microphone. Names are unverified. Anyone with the invite can pass it on. The game does not record streams or store chat. Streaming depends on WebRTC and the PeerJS signaling service. Some networks block those connections.
 
-Anyone with the link can watch and comment. The game does not record the stream or store chat. Display names are unverified. Live play uses WebRTC and the PeerJS signaling service. Some networks block these connections.
+## Playwright controller
+
+[Open AI playtest mode](https://ihavethebestusername.github.io/Bonebound/?ai=1) in a browser with Playwright access. This is a controller for a browser agent. It runs the actual game and waits for instructions between turns. Playtest saves are separate from ordinary saves. No API key or local game installation is needed.
+
+1. Click **Start adventure** to reach the first playable skeleton using ordinary inputs.
+2. Fill **Game commands** with `D 14, E` and click **Play**. Read the tablet in **Game state**. Click **Step** to execute a sequence instantly instead.
+3. Send `Esc, D+Space 16, D 24` to close the tablet, jump and keep walking. A duration is in ticks at 60 ticks per second. Commands default to one tick. Use **+** to hold keys together and **wait** to let go. Keys release at the end of a request. Each request accepts up to 1,800 ticks.
+4. Use **R** to draw, **Slash** to attack and **Cast** for the secondary attack. The rest of the regular game keys work in the command box. Use the stream panel separately to start broadcasting and share the invite with the person watching. When live, prefer **Play** so viewers can follow the action.
+
+Playwright clients can also use the page API. For example, given a Playwright page in JavaScript, the following starts a new run, reads the first tablet and returns an observation.
+
+```js
+await page.goto("https://ihavethebestusername.github.io/Bonebound/?ai=1")
+await page.locator('#controller[data-ready="true"]').waitFor({timeout: 120000})
+await page.evaluate(() => window.bonebound.play("Enter, D 88, E, Enter, wait 1"))
+const next = await page.evaluate(() => window.bonebound.step("D 14, E"))
+console.log(next.dialogue, next.player, next.goal)
+```
+
+`window.bonebound.state()` reads the current turn without advancing. `.busy` signals an active sequence and `.stop()` interrupts playback. For clients limited to clicking and typing, the same observation is available under **Game state** as JSON in `#state`. Rectangles are [x,y,width,height] in world pixels, with y increasing downwards.
+
+[Text-only playtest](https://ihavethebestusername.github.io/Bonebound/?ai=1&text=1) works without WebGL and has no video or audio. Both modes need WebAssembly and access to the site. An agent whose environment blocks WebRTC can still use the controller if it can open the game.
 
 ## Play on Windows
 
