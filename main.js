@@ -1,10 +1,12 @@
 ﻿import {graphics} from "./graphics.js";
-import {audio} from "./audio.js";
+import {audio} from "./audio.js?live=1";
+import {broadcast} from "./broadcast.js";
 
 const canvas=document.querySelector("canvas"), panel=document.querySelector("aside");
 const info=document.querySelector("#info"), meter=document.querySelector("progress");
 const storage="bonebound.slot.";
 function fail(error){
+  dispatchEvent(new Event("game-error"));
   console.error(error);
   panel.hidden=false;meter.hidden=true;
   info.textContent=String(error).slice(0,400);
@@ -54,9 +56,14 @@ async function launch(){
     else canvas.requestFullscreen();
     canvas.focus();
   }
-  document.querySelector("button").onclick=fullscreen;
+  document.querySelector("#fullscreen").onclick=fullscreen;
+  broadcast(canvas,bone.shareAudio);
   const code=e=>e.code==="ShiftLeft"?160:e.code==="ShiftRight"?161:e.keyCode;
   addEventListener("keydown",e=>{
+    if(e.target.closest("input,button,a,#chat")){
+      if(e.key==="Escape"){e.preventDefault();canvas.focus();}
+      return;
+    }
     if(e.ctrlKey||e.metaKey||e.altKey||e.key==="F12")return;
     e.preventDefault();
     if(e.repeat)return;
@@ -64,6 +71,7 @@ async function launch(){
     held.add(code(e));queued.add(code(e));
   });
   addEventListener("keyup",e=>held.delete(code(e)));
+  canvas.addEventListener("blur",()=>{held.clear();queued.clear();buttons=0;});
   addEventListener("blur",()=>{held.clear();queued.clear();buttons=0;last=0;});
   canvas.oncontextmenu=e=>e.preventDefault();
   canvas.onpointerdown=e=>{canvas.focus();buttons|=e.button===2?2:1;};

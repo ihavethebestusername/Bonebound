@@ -6,6 +6,11 @@
   for(const event of ["keydown","pointerdown"]) addEventListener(event,resume);
   document.addEventListener("visibilitychange",()=>document.hidden?ctx.suspend():resume());
   return {
+    shareAudio(){
+      const output=ctx.createMediaStreamDestination();
+      master.connect(output);
+      return {track:output.stream.getAudioTracks()[0],disconnect:()=>master.disconnect(output)};
+    },
     decode:async(key,data)=>clips.set(key,await ctx.decodeAudioData(data.slice().buffer)),
     master:v=>master.gain.value=v,
     play(key,volume,pitch,pan,loop){
