@@ -2,9 +2,15 @@
 
 A wandering spirit wakes in a forgotten ossuary. Borrow a skeleton, follow the red wool to Greywake, and choose your way through the twelve regions of Veyr.
 
-**[Download Bonebound for Windows x64](https://github.com/ihavethebestusername/Bonebound/releases/download/playtest-1/Bonebound-Windows-x64.zip)** · [Releases](https://github.com/ihavethebestusername/Bonebound/releases)
+**[Play in your browser](https://ihavethebestusername.github.io/Bonebound/)** · **[Download Bonebound for Windows x64](https://github.com/ihavethebestusername/Bonebound/releases/download/playtest-1/Bonebound-Windows-x64.zip)** · [Releases](https://github.com/ihavethebestusername/Bonebound/releases)
 
-## Start playing
+## Play online
+
+Open [Bonebound](https://ihavethebestusername.github.io/Bonebound/) in a desktop browser with WebGL 2. Allow time for the first download. Press Enter to begin, hold D to reach the bones and press E to inhabit them. Press F for fullscreen.
+
+The three browser slots are saved on this device in the current browser profile. Clearing site data removes them. Windows saves are separate.
+
+## Play on Windows
 
 1. Download the Windows ZIP above and select **Extract All**.
 2. Open **Metroidvania.exe** inside the extracted folder. Keep the other files alongside it.
