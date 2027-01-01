@@ -10,6 +10,14 @@ Open [Bonebound](https://ihavethebestusername.github.io/Bonebound/) in a desktop
 
 The three browser slots are saved on this device in the current browser profile. Clearing site data removes them. Windows saves are separate.
 
+## Watch a live playtest
+
+[Open the watch room](https://ihavethebestusername.github.io/Bonebound/watch.html) and leave it open. The stream starts automatically when a player goes live. Click **Enable sound** to hear the game. Type a comment and press Enter to send it.
+
+To broadcast, open the browser game, choose **Stream** and then **Go live**. One player can stream at a time. The game shares its picture and sound. Your microphone, camera and other windows stay private. Keep the game tab visible. **Hide** closes the chat panel while the stream continues. Choose **Live · Chat** to reopen the panel and **Stop stream** when finished.
+
+Anyone with the link can watch and comment. The game does not record the stream or store chat. Display names are unverified. Live play uses WebRTC and the PeerJS signaling service. Some networks block these connections.
+
 ## Play on Windows
 
 1. Download the Windows ZIP above and select **Extract All**.
