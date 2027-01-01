@@ -12,18 +12,21 @@ export function chat(host,send){
       ${host?'<button id="hide" aria-label="Hide chat">Hide</button>':""}</div>
     <p class="state"></p>
     ${host?`<div class="intro">
-      <p>Anyone with the watch link can see your game, hear its audio and join the chat.</p>
+      <p>Every stream gets a new code. Share your invite privately so people can watch the game, hear its audio and chat.</p>
       <p>Only the game is shared. Your microphone, camera and desktop stay private.</p>
       <p>One player can stream at a time. Keep this tab visible while live.</p>
       <button id="start" class="primary">Go live</button>
     </div>
-    <div class="actions" hidden><button id="copy">Copy watch link</button><button id="stop">Stop stream</button></div>`:""}
+    <div id="invite" hidden><label>Viewer code · expires when you stop</label>
+      <code id="code"></code>
+      <div class="actions"><button id="copy">Copy invite</button><button id="stop">Stop stream</button></div>
+    </div>`:""}
     <div id="feed" role="log" aria-live="polite"></div>
     <form hidden>
       ${host?"":'<label>Display name <input id="name" maxlength="24" autocomplete="off" placeholder="Viewer"></label>'}
       <div><input id="comment" maxlength="280" aria-label="Comment" placeholder="Write a comment…" autocomplete="off" required>
       <button class="primary">Send</button></div>
-      <p>${host?"Esc returns to the game. ":""}Public chat · No history after the stream</p>
+      <p>${host?"Esc returns to the game. ":""}Invite only · No history after the stream</p>
     </form>`;
   const feed=$("#feed"),form=$("#chat form"),state=$("#chat .state");
   let last=-1000;

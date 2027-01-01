@@ -2,16 +2,18 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="icon.png"><title>Watch live · Bonebound</title>
-<link rel="stylesheet" href="live.css">
+<link rel="stylesheet" href="live.css?invite=1">
 </head><body class="watching">
 <div id="layout"><main>
-<header><a href="./">BONEBOUND</a><span id="status">Connecting</span></header>
+<header><a href="./">BONEBOUND</a><span id="status">Invite only</span></header>
 <div class="stage">
 <video autoplay muted playsinline aria-label="Live game video"></video>
-<aside id="waiting"><img src="icon.png" alt=""><h1>Waiting for a player</h1>
-<p id="notice">This page will start playing when someone goes live.</p></aside>
+<aside id="waiting"><img src="icon.png" alt=""><h1>Join a playtest</h1>
+<p id="notice">Enter the current code from the player.</p>
+<form id="join"><input aria-label="Viewer code" maxlength="30" autocomplete="off" placeholder="Viewer code" required>
+<button class="primary">Join</button></form></aside>
 </div>
-<footer><span>Playtest room</span><button id="sound" disabled>Enable sound</button>
+<footer><span>Invite only</span><button id="leave" hidden>Leave</button><button id="sound" disabled>Enable sound</button>
 <button id="fullscreen" disabled>Fullscreen</button><a href="./">Play game ↗</a></footer>
 </main><section id="chat" aria-label="Playtest chat"></section></div>
-<script src="vendor/peerjs.min.js"></script><script type="module" src="watch.js"></script></body></html>
+<script src="vendor/peerjs.min.js"></script><script type="module" src="watch.js?invite=1"></script></body></html>

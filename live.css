@@ -56,3 +56,23 @@ footer>span:first-child,header>a:first-child,.space{margin-right:auto}
  #waiting p{font-size:13px}
 }
 @media(max-height:510px) and (orientation:landscape){#chat{overflow:auto}.top{padding:6px 10px}#layout{flex-direction:row}#chat{flex:0 0 250px;height:98dvh}}
+#invite{padding:14px 14px 0;background:#101122}
+#invite code{display:block;font-size:clamp(14px,1.1vw,18px);color:var(--paper);user-select:all}
+#invite .actions{padding:8px 0;border:0}
+#join:not([hidden]){display:flex;gap:6px;justify-content:center;margin:14px auto 0}
+#join input{font:15px monospace;border-radius:6px;background:#0b0e20;border:1px solid #75664e;padding:10px;width:min(255px,55vw)}
+@media(max-width:600px){#waiting img{display:none}#waiting h1{font-size:18px}#join:not([hidden]){margin-top:6px}}
+.agent main{width:min(100%,max(720px,calc((100dvh - 295px)*16/9)))}
+.agent #layout{padding:10px}
+.agent #chat{align-self:flex-start;position:sticky;top:10px}
+.agent footer{font-size:13px;min-height:40px;gap:4px}
+#controller{border:1px solid var(--line);border-radius:8px;background:#101328;padding:10px 16px;color:var(--mist);font-size:14px}
+#controller b{font:20px Georgia;color:var(--paper)}
+#controller .tools,#sequence{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-height:40px}
+#mode{color:var(--cyan);font-size:13px}
+#begin,#halt{color:var(--gold)}
+#commands{min-width:130px;flex:1;background:#080a17;color:white;border:1px solid #4e526e;border-radius:5px;padding:10px;font:14px monospace}
+#controller summary{cursor:pointer;color:var(--gold);padding:3px 0}
+#result{min-height:20px;margin:7px 0;color:var(--paper)}
+#state{max-height:38vh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text}
+@media(max-width:780px){.agent #chat{position:static}}

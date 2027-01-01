@@ -1,7 +1,7 @@
 {
   "mainAssemblyName": "Bonebound",
   "resources": {
-    "hash": "sha256-nfhCL5P1rC5bQewBvDvt2qG+5G0edBEA51AwOSQHW4o=",
+    "hash": "sha256-LZKg8spktINdp+Z+4aFa+t+8+4J3+Yueq9zJAZHz/yg=",
     "jsModuleNative": {
       "dotnet.native.8.0.34.va0rjmp5fr.js": "sha256-Uc+HxggmSGuU1CkPjbVFhBiqRQ6cUsH1lnQ1keONjkE="
     },
@@ -12,7 +12,7 @@
       "dotnet.native.wasm": "sha256-Eofly44dOWyqm38tXM2+LqiuBkNn/1PBVC2DqWqZYkI="
     },
     "assembly": {
-      "Bonebound.wasm": "sha256-/3BB6V7UiclAnszm/LBi4eldGXqv0gM/onyFmhGigco=",
+      "Bonebound.wasm": "sha256-VyszZkUbZ3aMr1QKIt2wFa645RdGDYX+ZLLTOg3y4sU=",
       "Microsoft.CSharp.wasm": "sha256-/54A+ZxDqkuZQH9T21G9TCJncR0cJLArs1R8+8wMYKM=",
       "Microsoft.VisualBasic.Core.wasm": "sha256-CET3+0rS1uWjIQKcxCB/VPzhyHJh9fCe37muMpivA3c=",
       "Microsoft.VisualBasic.wasm": "sha256-6Z/siZmtOGeQqSjNAmWmfjACcGSSnosDjQFicEoEYC4=",
